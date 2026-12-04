@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>eSIM Compatible Device</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #12af1a;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+        
+        .box {
+            max-width: 1000px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .row {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        select {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #000000;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        
+        select:focus {
+            border-color: #d32f2f;
+        }
+        /* ===== TABLE ===== */
+        
+        .modelHead {
+            background: #ff0000;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            padding: 12px;
+            font-size: 18px;
+            margin-top: 30px;
+            border-radius: 8px 8px 0 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+        
+        td {
+            border: 1px solid #000000;
+            padding: 0;
+            vertical-align: top;
+            background: #fff;
+        }
+        
+        .item {
+            padding: 12px;
+            border-bottom: 1px solid #000000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .item:nth-child(even) {
+            background-color: #fafafa;
+        }
+        
+        .esim-count {
+            background: #ffebee;
+            color: #c62828;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 12px;
+            white-space: nowrap;
+        }
+        /* ===== RESET BUTTON ===== */
+        
+        .reset-container {
+            text-align: center;
+            margin-top: 25px;
+        }
+        
+        .reset {
+            background: #ff0000;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            display: none;
+            transition: background 0.3s;
+        }
+        
+        .reset:hover {
+            background: #222;
+        }
+        
+        @media (max-width: 600px) {
+            .row {
+                flex-direction: column;
+                align-items: center;
+            }
+            select {
+                max-width: 100%;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <h1>eSIM Compatible Device</h1>
+
+    <div class="box">
+
+        <div class="row">
+
+            <select id="device">
+<option value="" disabled selected>Choose your Device</option>
+<option>Smartphone</option>
+<option>Tablet</option>
+<option>Smartwatch</option>
+</select>
+
+            <select id="brand">
+<option value="" disabled selected>Choose your Brand</option>
+</select>
+
+        </div>
+
+        <div id="tableBox"></div>
+
+        <div class="reset-container">
+            <button id="resetBtn" class="reset">Reset</button>
+        </div>
+
+    </div>
+
+    <script>
+        const data = {
+            Smartphone: {
+                Apple: [{
+                    name: "iPhone XR",
+                    max: 10
+                }, {
+                    name: "iPhone XS",
+                    max: 10
+                }, {
+                    name: "iPhone XS Max",
+                    max: 10
+                }, {
+                    name: "iPhone 11",
+                    max: 10
+                }, {
+                    name: "iPhone 11 Pro",
+                    max: 10
+                }, {
+                    name: "iPhone 11 Pro Max",
+                    max: 10
+                }, {
+                    name: "iPhone SE (2020)",
+                    max: 10
+                }, {
+                    name: "iPhone 12 Mini",
+                    max: 10
+                }, {
+                    name: "iPhone 12",
+                    max: 10
+                }, {
+                    name: "iPhone 12 Pro",
+                    max: 10
+                }, {
+                    name: "iPhone 12 Pro Max",
+                    max: 10
+                }, {
+                    name: "iPhone 13 Mini",
+                    max: 10
+                }, {
+                    name: "iPhone 13",
+                    max: 10
+                }, {
+                    name: "iPhone 13 Pro",
+                    max: 10
+                }, {
+                    name: "iPhone 13 Pro Max",
+                    max: 10
+                }, {
+                    name: "iPhone SE (2022)",
+                    max: 10
+                }, {
+                    name: "iPhone 14",
+                    max: 10
+                }, {
+                    name: "iPhone 14 Plus",
+                    max: 10
+                }, {
+                    name: "iPhone 14 Pro",
+                    max: 10
+                }, {
+                    name: "iPhone 14 Pro Max",
+                    max: 10
+                }, {
+                    name: "iPhone 15",
+                    max: 10
+                }, {
+                    name: "iPhone 15 Plus",
+                    max: 10
+                }, {
+                    name: "iPhone 15 Pro",
+                    max: 10
+                }, {
+                    name: "iPhone 15 Pro Max",
+                    max: 10
+                }, {
+                    name: "iPhone 16",
+                    max: 10
+                }, {
+                    name: "iPhone 16 Plus",
+                    max: 10
+                }, {
+                    name: "iPhone 16 Pro",
+                    max: 10
+                }, {
+                    name: "iPhone 16 Pro Max",
+                    max: 10
+                }, {
+                    name: "iPhone 17",
+                    max: "10" //new
+                }, {
+                    name: "iPhone 17 Air",
+                    max: "10" //new
+                }, {
+                    name: "iPhone 17 Pro",
+                    max: "10" //new
+                }, {
+                    name: "iPhone 17 Pro Max",
+                    max: "10" //new
+                }],
+                Samsung: [{
+                    name: "Galaxy S20",
+                    max: 5
+                }, {
+                    name: "Galaxy S20+ 5G",
+                    max: 5
+                }, {
+                    name: "Galaxy S20 Ultra",
+                    max: 5
+                }, {
+                    name: "Galaxy S20 Ultra 5G",
+                    max: 5
+                }, {
+                    name: "Galaxy S21",
+                    max: 5
+                }, {
+                    name: "Galaxy S21+ 5G",
+                    max: 5
+                }, {
+                    name: "Galaxy S21 Ultra 5G",
+                    max: 5
+                }, {
+                    name: "Galaxy S22",
+                    max: 5
+                }, {
+                    name: "Galaxy S22+",
+                    max: 5
+                }, {
+                    name: "Galaxy S22 Ultra",
+                    max: 5
+                }, {
+                    name: "Galaxy Note 20 Ultra 5G",
+                    max: 5
+                }, {
+                    name: "Galaxy Note 20",
+                    max: 5
+                }, {
+                    name: "Galaxy S23",
+                    max: 5
+                }, {
+                    name: "Galaxy S23+",
+                    max: 5
+                }, {
+                    name: "Galaxy S23 Ultra",
+                    max: 5
+                }, {
+                    name: "Galaxy S24",
+                    max: 5 //new
+                }, {
+                    name: "Galaxy S24+",
+                    max: 5 //new
+                }, {
+                    name: "Galaxy S24 Ultra",
+                    max: 5 //new
+                }, {
+                    name: "Galaxy S25",
+                    max: 5 //new
+                }, {
+                    name: "Galaxy S25+",
+                    max: 5 //new
+                }, {
+                    name: "Galaxy S25 Ultra",
+                    max: 5 //new
+                }, {
+                    name: "Galaxy S26",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy S26+",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy S26 Ultra",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy A54",
+                    max: 2 //updated from 1 
+                }, {
+                    name: "Galaxy A55",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy A56",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy A35",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy A36",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy Z Flip",
+                    max: 1
+                }, {
+                    name: "Galaxy Z Flip 5G",
+                    max: 1
+                }, {
+                    name: "Galaxy Z Flip 3 5G",
+                    max: 1
+                }, {
+                    name: "Galaxy Z Flip 4",
+                    max: 1
+                }, {
+                    name: "Galaxy Z Flip 5",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy Z Flip 6",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy Z Flip 7",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy Z Flip 7 FE",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy Fold",
+                    max: 1
+                }, {
+                    name: "Galaxy Z Fold 2 5G",
+                    max: 1
+                }, {
+                    name: "Galaxy Z Fold 3 5G",
+                    max: 1
+                }, {
+                    name: "Galaxy Z Fold 4",
+                    max: 1
+                }, {
+                    name: "Galaxy Z Fold 5",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy Z Fold 6",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy Z Fold SE",
+                    max: 2 //new
+                }, {
+                    name: "Galaxy Z Fold 7",
+                    max: 2 //new
+                }],
+                Google: [{
+                    name: "Pixel 3",
+                    max: 1
+                }, {
+                    name: "Pixel 3a XL",
+                    max: 1
+                }, {
+                    name: "Pixel 4",
+                    max: 1
+                }, {
+                    name: "Pixel 4a",
+                    max: 1
+                }, {
+                    name: "Pixel 5",
+                    max: 1
+                }, {
+                    name: "Pixel 6",
+                    max: 1
+                }, {
+                    name: "Pixel 6a",
+                    max: 1
+                }, {
+                    name: "Pixel 6 Pro",
+                    max: 1
+                }, {
+                    name: "Pixel 7",
+                    max: 1
+                }, {
+                    name: "Pixel 7 Pro",
+                    max: 1
+                }, {
+                    name: "Pixel 8",
+                    max: 1 //new
+                }, {
+                    name: "Pixel 8 Pro",
+                    max: 1 //new
+                }, {
+                    name: "Pixel Fold",
+                    max: 1 //new
+                }, {
+                    name: "Pixel 9",
+                    max: 1 //new
+                }, {
+                    name: "Pixel 9 Pro",
+                    max: 1 //new
+                }, {
+                    name: "Pixel 9 Pro XL",
+                    max: 1 //new
+                }, {
+                    name: "Pixel 9 Pro Fold",
+                    max: 1 //new
+                }, {
+                    name: "Pixel 10",
+                    max: 1 //new
+                }, {
+                    name: "Pixel 10 Pro",
+                    max: 1 //new
+                }, {
+                    name: "Pixel 10 Pro XL",
+                    max: 1 //new
+                }, {
+                    name: "Pixel 10 Pro Fold",
+                    max: 1 //new
+                }],
+                Oppo: [{
+                    name: "Find X3 Pro",
+                    max: 1
+                }, {
+                    name: "Reno 5A",
+                    max: 1
+                }, {
+                    name: "Find X5",
+                    max: 1
+                }, {
+                    name: "Find X5 Pro",
+                    max: 1
+                }, {
+                    name: "Reno 6 Pro 5G",
+                    max: 1 //new
+                }, {
+                    name: "A55s 5G",
+                    max: 1 //new
+                }],
+                Sony: [{
+                    name: "Xperia 10 III Lite",
+                    max: 1
+                }, {
+                    name: "Xperia 10 IV",
+                    max: 1
+                }, {
+                    name: "Xperia 1 IV",
+                    max: 1
+                }, {
+                    name: "Xperia 5 IV",
+                    max: 1
+                }],
+                Rakuten: [{
+                    name: "Rakuten Mini",
+                    max: 1
+                }, {
+                    name: "Big-S",
+                    max: 1
+                }, {
+                    name: "Big",
+                    max: 1
+                }, {
+                    name: "Hand",
+                    max: 1
+                }, {
+                    name: "Hand 5G",
+                    max: 1
+                }],
+                Huawei: [{
+                    name: "P40",
+                    max: 1
+                }, {
+                    name: "P40 Pro (no P40 Pro+)",
+                    max: 1
+                }, {
+                    name: "Mate 40 Pro",
+                    max: 1
+                }, {
+                    name: "Pura 70 Pro",
+                    max: 1 //new
+                }, {
+                    name: "P50 Pro",
+                    max: 1 //new
+                }],
+                Sharp: [{
+                    name: "Aquos Sense6s",
+                    max: 1
+                }, {
+                    name: "Aquos Wish",
+                    max: 1
+                }, {
+                    name: "Aquos R8",
+                    max: 1 //new
+                }, {
+                    name: "Aquos R8 Pro",
+                    max: 1 //new
+                }],
+                Honor: [{
+                    name: "Magic 4 Pro",
+                    max: 1
+                }, {
+                    name: "Magic V3",
+                    max: 1 //new
+                }, {
+                    name: "Magic 200 Pro",
+                    max: 1 //new
+                }],
+                Xiaomi: [{
+                    name: "12T Pro",
+                    max: 1
+                }, {
+                    name: "14T",
+                    max: 1 //new
+                }, {
+                    name: "14T Pro",
+                    max: 1 //new
+                }, {
+                    name: "15",
+                    max: 1 //new
+                }, {
+                    name: "15 Ultra",
+                    max: 1 //new
+                }],
+                DOOGEE: [{
+                    name: "V30",
+                    max: 1
+                }],
+                Motorola: [{
+                    name: "Razr 2019",
+                    max: 1
+                }, {
+                    name: "Razr 5G",
+                    max: 1
+                }, {
+                    name: "Razr 40",
+                    max: 1 //new
+                }, {
+                    name: "Razr 40 Ultra",
+                    max: 1 //new
+                }, {
+                    name: "Razr 2024",
+                    max: 1 //new
+                }, {
+                    name: "Edge 50 series",
+                    max: 1 //new
+                }, {
+                    name: "Edge 60 series",
+                    max: 1 //new
+                }, {
+                    name: "Moto G54",
+                    max: 1 //new
+                }, {
+                    name: "Moto 84",
+                    max: 1 //new
+                }, {
+                    name: "Moto 35",
+                    max: 1 //new
+                }],
+                // OnePlus: [{
+                //     name: "One Plus 11T",
+                //     max: 1 //new
+                // }, {
+                //     name: "One Plus 12T",
+                //     max: 1 //new
+                // }, {
+                //     name: "One Plus 13T",
+                //     max: 1 //new
+                // }],
+                Others: [{
+                    name: "One Plus 13T",
+                    max: 1 //new
+                }, {
+                    name: "Nothing Phone 3",
+                    max: 1 //new
+                }, {
+                    name: "Nothing Phone 3a Pro",
+                    max: 1 //new
+                }, {
+                    name: "Vivi X200 Pro",
+                    max: 1 //new
+                }, {
+                    name: "Surface Pro (5th/7th Gen+)",
+                    max: 1 //new
+                }, {
+                    name: "Surface Pro X (5th Gen+)",
+                    max: 1 //new
+                }, {
+                    name: "Planet Computers Gemini PDA",
+                    max: 1
+                }]
+            },
+            Tablet: {
+                Apple: [{
+                    name: "iPad Pro (2018+)",
+                    max: 10
+                }, {
+                    name: "iPad mini 5/6",
+                    max: 10
+                }, {
+                    name: "iPad Air (3rd gen+)",
+                    max: 10
+                }, {
+                    name: "iPad (7th gen+)",
+                    max: 10
+                }],
+                Samsung: [{
+                    name: "Galaxy Tab S9",
+                    max: 10
+                }, {
+                    name: "Galaxy Tab S9+",
+                    max: 10
+                }, {
+                    name: "Galaxy Tab S9 Ultra",
+                    max: 10
+                }, {
+                    name: "Galaxy Tab S9 FE",
+                    max: 10
+                }, {
+                    name: "Galaxy Tab S9 FE+",
+                    max: 10
+                }]
+            },
+            Smartwatch: {
+                Apple: [{
+                    name: "Watch series 3",
+                    max: 1
+                }, {
+                    name: "Watch series 4",
+                    max: 1
+                }, {
+                    name: "Watch series 5",
+                    max: 1
+                }, {
+                    name: "Watch series 6",
+                    max: 1
+                }, {
+                    name: "Watch SE",
+                    max: 1
+                }, {
+                    name: "Watch Nike",
+                    max: 1 //new
+                }, {
+                    name: "Watch Nike+",
+                    max: 1 //new
+                }, {
+                    name: "Watch Hermes",
+                    max: 1 //new
+                }, {
+                    name: "Watch Edition",
+                    max: 1 //new
+                }],
+                // Samsung: [{
+                //     name: "Galaxy Watch LTE",
+                //     max: "TBD"
+                // }, {
+                //     name: "Gear S2 Classic 3G",
+                //     max: "TBD"
+                // }, {
+                //     name: "Gear S3 Frontier LTE",
+                //     max: "TBD"
+                // }]
+            }
+        };
+
+        const deviceSelect = document.getElementById("device");
+        const brandSelect = document.getElementById("brand");
+        const tableBox = document.getElementById("tableBox");
+        const resetBtn = document.getElementById("resetBtn");
+
+        deviceSelect.onchange = () => {
+            brandSelect.innerHTML = `<option value="" disabled selected>Choose your Brand</option>`;
+            tableBox.innerHTML = "";
+            resetBtn.style.display = "none";
+
+            const d = deviceSelect.value;
+            if (!data[d]) return;
+
+            Object.keys(data[d]).forEach(b => {
+                brandSelect.innerHTML += `<option>${b}</option>`;
+            });
+        };
+
+        brandSelect.onchange = () => {
+            tableBox.innerHTML = "";
+            const d = deviceSelect.value;
+            const b = brandSelect.value;
+
+            if (!data[d] || !data[d][b]) return;
+
+            const models = data[d][b];
+            const perColumn = 15;
+            const columns = Math.ceil(models.length / perColumn);
+
+            let html = `
+    <div class="modelHead">Compatible Models and Maximum No. of eSIMs Supported</div>
+    <table>
+    <tr>`;
+
+            for (let c = 0; c < columns; c++) {
+                html += "<td>";
+                for (let r = 0; r < perColumn; r++) {
+                    const i = c * perColumn + r;
+                    if (models[i]) {
+                        html += `
+          <div class="item">
+            <span>${models[i].name}</span>
+            <span class="esim-count">eSIMs: ${models[i].max}</span>
+          </div>`;
+                    }
+                }
+                html += "</td>";
+            }
+
+            html += `</tr></table>`;
+            tableBox.innerHTML = html;
+            resetBtn.style.display = "inline-block";
+        };
+
+        resetBtn.onclick = () => {
+            deviceSelect.selectedIndex = 0;
+            brandSelect.innerHTML = `<option value="" disabled selected>Choose your Brand</option>`;
+            tableBox.innerHTML = "";
+            resetBtn.style.display = "none";
+        };
+    </script>
+
+</body>
+
+</html>
